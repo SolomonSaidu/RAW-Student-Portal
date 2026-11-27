@@ -41,15 +41,20 @@ const RegisterStudents = async (req:Request<CreateStudents>, res:Response ) =>{
     })
 }
 
-const getStudents = (req: Request<CreateStudents>, res: Response) => {
-    const {name, email} = req.body
+const getStudents = async (req: Request<CreateStudents>, res: Response) => {
 
-    res.status(201).json({
-        status:"success", 
-        data:{
-            name,
-            email
+    const students = await prisma.student.findMany({
+        select:{
+            id:true,
+            email:true,
+            matricNumber:true,
+            createdAt:true
         }
+    })
+
+    res.status(200).json({
+        status:"success", 
+        data:students
     })
 }
 
