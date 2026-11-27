@@ -3,6 +3,7 @@ import {z} from "zod"
 import validate from "../schemas/student.schema"
 import prisma from "../lib/prisma"
 import bcrypt from "bcryptjs"
+import crypto from "crypto"
 
 
 type CreateStudents = z.infer<typeof validate.validateStudent>
@@ -19,10 +20,12 @@ const RegisterStudents = async (req:Request<CreateStudents>, res:Response ) =>{
     if (checkStudents.length > 0) return res.status(409).json({status:"failed", msg:"User already exist."})
 
     const passwordHash = await bcrypt.hash(password, 10)
+
+    const GenMatricNumber = `CHM${crypto.randomInt(1000)}`
     
     const student = await prisma.student.create({
        data:{
-        matricNumber:"CHM23",
+        matricNumber:GenMatricNumber,
         email:email,
         passwordHash
        },
@@ -30,7 +33,11 @@ const RegisterStudents = async (req:Request<CreateStudents>, res:Response ) =>{
 
     res.status(201).json({
         status:"success",
-        data: student
+        data: {
+            id:student.id,
+            email:student.email,
+            matric:student.matricNumber
+        },
     })
 }
 

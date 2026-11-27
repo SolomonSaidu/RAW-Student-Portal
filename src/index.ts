@@ -8,6 +8,9 @@ app.use(express.json())
 const version: string = "v1"
 
 app.use(`/api/${version}`, studentRoute)
+app.use("", (req:Request, res:Response)=>{
+    res.status(404).json({message:"Page not found"})
+})
 
 app.get(`/api/${version}/health`, (_req: Request, res: Response)=>{
     res.status(200).json({
