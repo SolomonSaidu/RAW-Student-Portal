@@ -4,7 +4,7 @@ import validate from "../schemas/student.schema"
 import prisma from "../lib/prisma"
 import bcrypt from "bcryptjs"
 import crypto from "crypto"
-
+import jwt from "jsonwebtoken"
 
 type CreateStudents = z.infer<typeof validate.validateStudent>
 
@@ -41,6 +41,30 @@ const RegisterStudents = async (req:Request<CreateStudents>, res:Response ) =>{
     })
 }
 
+const logInStudents = async (req:Request, res:Response) =>{
+    const {email, password} = req.body;
+
+    const student = await prisma.student.findUnique({
+        where:{
+            email,
+        }
+    })
+
+    if(!student) return res.status(400).json({message:"Invalid details"})
+
+    const hashedPassword = student.passwordHash
+
+    const verifyPass = await bcrypt.compare(password, hashedPassword)
+
+    if(!verifyPass) return res.status(400).json({message:"Invalid details"})
+
+    const {passwordHash, ...studentDetails} = student
+
+    const token = jwt.sign({id:studentDetails.id, email:studentDetails.email}, process.env.JWT_SECRET!, {expiresIn:"1hr"})
+
+    res.status(200).json({status:"success", message:"Login successful!", data:studentDetails, token})
+}
+
 const getStudents = async (req: Request<CreateStudents>, res: Response) => {
 
     const students = await prisma.student.findMany({
@@ -58,4 +82,4 @@ const getStudents = async (req: Request<CreateStudents>, res: Response) => {
     })
 }
 
-export default {getStudents, RegisterStudents}
+export default {getStudents, RegisterStudents, logInStudents}

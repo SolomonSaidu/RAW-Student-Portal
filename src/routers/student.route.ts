@@ -10,6 +10,7 @@ const routes = express.Router()
 //     res.status(200).json({students:[]})
 // })
 routes.post(`/student/register`, studentController.RegisterStudents)
+routes.post(`/student/login`, studentController.logInStudents)
 routes.get(`/student`, studentController.getStudents)
 
 export default routes
