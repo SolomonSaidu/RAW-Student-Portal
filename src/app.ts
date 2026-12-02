@@ -47,7 +47,7 @@ export function createApp() {
     app.use(pinoHttp({ logger }));
   }
 
-  app.use(rateLimit({ windowMs: 60_000, max: 300 }));
+  app.use(rateLimit({ windowMs: 60_000, max: env.NODE_ENV === "test" ? 100_000 : 300 }));
 
   app.get(`${API_PREFIX}/health`, healthHandler);
   app.get(`${API_PREFIX}/ready`, readinessHandler);
