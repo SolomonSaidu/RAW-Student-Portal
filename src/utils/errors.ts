@@ -19,26 +19,26 @@ export class BadRequestError extends AppError {
 }
 
 export class UnauthorizedError extends AppError {
-  constructor(message = "Authentication required") {
-    super(401, "UNAUTHORIZED", message);
+  constructor(message = "Authentication required", details?: unknown) {
+    super(401, "UNAUTHORIZED", message, details);
   }
 }
 
 export class ForbiddenError extends AppError {
-  constructor(message = "Insufficient permissions") {
-    super(403, "FORBIDDEN", message);
+  constructor(message = "Insufficient permissions", details?: unknown) {
+    super(403, "FORBIDDEN", message, details);
   }
 }
 
 export class NotFoundError extends AppError {
-  constructor(message = "Resource not found") {
-    super(404, "NOT_FOUND", message);
+  constructor(message = "Resource not found", details?: unknown) {
+    super(404, "NOT_FOUND", message, details);
   }
 }
 
 export class ConflictError extends AppError {
-  constructor(message = "Resource already exists") {
-    super(409, "CONFLICT", message);
+  constructor(message = "Resource already exists", details?: unknown) {
+    super(409, "CONFLICT", message, details);
   }
 }
 

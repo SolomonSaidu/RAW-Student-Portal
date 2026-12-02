@@ -11,6 +11,7 @@ import { rateLimit } from "./middleware/rate-limit";
 import authRoutes from "./modules/auth/auth.routes";
 import studentRoutes from "./modules/students/student.routes";
 import courseRoutes from "./modules/courses/course.routes";
+import registrationRoutes from "./modules/registrations/registration.routes";
 
 const API_PREFIX = "/api/v1";
 
@@ -54,6 +55,7 @@ export function createApp() {
   app.use(API_PREFIX, authRoutes);
   app.use(API_PREFIX, studentRoutes);
   app.use(API_PREFIX, courseRoutes);
+  app.use(API_PREFIX, registrationRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
