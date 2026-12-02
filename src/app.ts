@@ -8,6 +8,8 @@ import { logger } from "./lib/logger";
 import prisma from "./lib/prisma";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler";
 import { rateLimit } from "./middleware/rate-limit";
+import authRoutes from "./modules/auth/auth.routes";
+import studentRoutes from "./modules/students/student.routes";
 
 const API_PREFIX = "/api/v1";
 
@@ -47,6 +49,9 @@ export function createApp() {
 
   app.get(`${API_PREFIX}/health`, healthHandler);
   app.get(`${API_PREFIX}/ready`, readinessHandler);
+
+  app.use(API_PREFIX, authRoutes);
+  app.use(API_PREFIX, studentRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
