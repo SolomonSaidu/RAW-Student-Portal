@@ -65,7 +65,7 @@ It is also designed as a backend performance case study: build a correct API fir
 
 ---
 
-## Architecture
+## Architecture:
 
 The code is organized into small modules with clear responsibilities:
 
@@ -82,7 +82,7 @@ Cross-cutting concerns (error handling, logging, security) are applied centrally
 
 ---
 
-## Project Structure
+## Project Structure:
 
 ```text
 src/
@@ -122,7 +122,7 @@ tests/
 
 ---
 
-## Prerequisites
+## Prerequisites:
 
 - **Node.js 20+**
 - **PostgreSQL 14+** running locally or remotely
@@ -130,7 +130,7 @@ tests/
 
 ---
 
-## Quick Start
+## Quick Start:
 
 1. Clone the repository and install dependencies:
 
@@ -199,7 +199,7 @@ ADMIN_PASSWORD=admin-dev-password-123
 
 ---
 
-## Available Scripts
+## Available Scripts:
 
 | Command | Description |
 | ------- | ----------- |
@@ -217,7 +217,7 @@ ADMIN_PASSWORD=admin-dev-password-123
 
 ---
 
-## API Overview
+## API Overview:
 
 Base path: `/api/v1`
 
@@ -246,7 +246,7 @@ For request/response bodies and curl examples, see **[doc.md](./doc.md)**.
 
 ---
 
-## Data Model
+## Data Model:
 
 - **Student** - unique email and matric number, hashed password, role, timestamps.
 - **Admin** - unique name, hashed password, role, timestamps.
@@ -262,7 +262,7 @@ Key constraints:
 
 ---
 
-## Testing
+## Testing:
 
 ```bash
 npm run test:unit
@@ -294,7 +294,7 @@ Test coverage includes:
 
 ---
 
-## Security
+## Security:
 
 - Passwords are hashed with bcrypt and never returned by the API.
 - JWTs include issuer, audience, expiry, and role claims, and are verified on each request.
@@ -307,7 +307,7 @@ Test coverage includes:
 
 ---
 
-## Roadmap
+## Roadmap:
 
 - [x] Phase 1 - Database design and setup
 - [x] Phase 2 - API implementation
@@ -320,7 +320,7 @@ See **[project_plan.md](./project_plan.md)** for the full plan.
 
 ---
 
-## Documentation
+## Documentation:
 
 - **[doc.md](./doc.md)** - step-by-step guide to run and test every endpoint.
 - **[project_plan.md](./project_plan.md)** - full project plan and phases.
