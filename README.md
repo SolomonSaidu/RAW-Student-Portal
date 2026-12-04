@@ -45,7 +45,7 @@ It is also designed as a backend performance case study: build a correct API fir
 
 ---
 
-## Tech Stack
+## Tech Stack:
 
 | Area | Technology |
 | ---- | ---------- |
