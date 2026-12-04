@@ -25,7 +25,7 @@ It is also designed as a backend performance case study: build a correct API fir
 
 ---
 
-## Features
+## Features:
 
 - Student self-registration with server-generated, collision-safe matriculation numbers.
 - Email normalization and secure password hashing with bcrypt.
