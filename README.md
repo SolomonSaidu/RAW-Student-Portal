@@ -1,4 +1,4 @@
-# RAW Student Portal API
+# RAW Student Portal API:
 
 A secure, well-structured student portal REST API built with **Express.js, TypeScript, PostgreSQL, and Prisma**. It handles student registration and authentication, course management, and course registration, with role-based access control and a consistent validation, error-handling, and logging foundation.
 
